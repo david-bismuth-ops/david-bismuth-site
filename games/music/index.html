@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GRAB GRAB music — David Bismuth | Composer | Sound Designer | Mixer</title>
+  <meta name="description" content="Music by David Bismuth for GRAB GRAB, a 3D multiplayer arena game in development (Godot + Wwise).">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://david-bismuth.com/games/music/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="David Bismuth">
+  <meta property="og:title" content="GRAB GRAB music — David Bismuth">
+  <meta property="og:url" content="https://david-bismuth.com/games/music/">
+  <meta property="og:image" content="https://david-bismuth.com/media/grab-grab.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#b5b5ae">
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="apple-touch-icon" href="../../favicon.png">
+  <link rel="preload" href="../../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-games">
+  <header class="site-header">
+    <a class="h-role ul" href="../../projects/">Composer, Sound Designer &amp; Mixer</a>
+    <a class="h-name ul" href="../../">David Bismuth</a>
+    <nav class="h-nav" aria-label="Sections">
+      <button class="sound-toggle ul" type="button" aria-pressed="false" title="Hear the music when hovering a film"><span class="sound-state">sound off</span></button>
+      <a class="ul" href="/projects/">work</a>
+      <a class="ul" href="../" aria-current="page">games</a>
+      <a class="ul" href="../../about/">about</a>
+    </nav>
+  </header>
+
+  <main class="work">
+    <div class="rule rule-top" aria-hidden="true"></div>
+    <!-- Page cachée (noindex, hors sitemap et hors menus) : morceaux de GRAB GRAB envoyés en candidature. Lien direct vers un morceau : #skate-park ou #vintage-dnb -->
+    <section class="player" aria-label="Music">
+      <div class="player-main">
+      <h2 class="player-title">GRAB GRAB</h2>
+      <p class="player-intro">Music from the game, in development</p>
+      <div class="player-head">
+        <div class="player-btns">
+          <button class="prev" type="button" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 12 20 5v14zM2 12l9-7v14z"/></svg></button>
+          <button class="pp" type="button" aria-label="Play">
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+          </button>
+          <button class="next" type="button" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 12 4 19V5zm9 0-9 7V5z"/></svg></button>
+        </div>
+        <div class="player-now">
+          <span class="now-title"></span>
+          <span class="now-artist"></span>
+        </div>
+        <span class="player-time">0:00</span>
+      </div>
+      <div class="rail" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00"><div class="rail-fill"></div></div>
+      <p class="player-intro"><a class="ul" href="../">more game audio: gameplay demo, Wwise session, Ravenswatch →</a></p>
+      </div>
+      <ol class="tracks">
+        <li><button type="button" data-id="skate-park" data-src="../../media/grab-grab-skate-park.mp3"><span class="t">Skate Park (level theme)</span><span class="a">David Bismuth</span></button></li>
+        <li><button type="button" data-id="vintage-dnb" data-src="../../media/grab-grab-vintage-dnb.m4a"><span class="t">Vintage DnB</span><span class="a">David Bismuth</span></button></li>
+      </ol>
+      <audio preload="none"></audio>
+    </section>
+  </main>
+
+  <nav class="site-contact" aria-label="Contact">
+    <a class="ul cta" href="/about/" data-mail="david-bismuth|outlook.fr">get in touch</a>
+    <a class="ul" href="https://www.linkedin.com/in/david-bismuth-composer" target="_blank" rel="noopener">linkedin</a>
+    <a class="ul" href="https://www.instagram.com/david__bismuth/" target="_blank" rel="noopener">instagram</a>
+    <a class="ul" href="../../cv/David-Bismuth_CV_EN.pdf" target="_blank" rel="noopener">cv</a>
+  </nav>
+
+  <dialog class="lightbox" aria-label="Film">
+    <button class="lb-close" type="button" aria-label="Close">
+      <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M12 12 60 60M60 12 12 60"/></svg>
+    </button>
+    <button class="lb-nav lb-prev" type="button" aria-label="Previous film">
+      <svg viewBox="0 0 40 72" aria-hidden="true"><path d="M34 4 6 36l28 32"/></svg>
+    </button>
+    <button class="lb-nav lb-next" type="button" aria-label="Next film">
+      <svg viewBox="0 0 40 72" aria-hidden="true"><path d="M6 4l28 32L6 68"/></svg>
+    </button>
+    <div class="lb-stage">
+      <div class="lb-head">
+        <p class="lb-title"></p>
+        <p class="lb-role"></p>
+      </div>
+      <div class="lb-frame"></div>
+      <div class="lb-foot">
+        <p class="lb-count"></p>
+        <p class="lb-caption"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

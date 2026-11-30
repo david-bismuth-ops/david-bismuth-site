@@ -979,7 +979,10 @@
       if (e.key === "ArrowLeft") audio.currentTime = Math.max(0, audio.currentTime - 5);
     });
 
-    load(0, false);
+    /* Lien direct vers un morceau : #id du bouton (data-id), sinon le premier */
+    var startAt = 0;
+    buttons.forEach(function (b, i) { if (b.dataset.id && location.hash === "#" + b.dataset.id) startAt = i; });
+    load(startAt, false);
   }
 
   /* ---------- Page projets : les vignettes suivent le défilement avec un léger retard ----------
