@@ -20,6 +20,28 @@
   setScale();
   window.addEventListener("resize", setScale);
 
+  /* ---------- Un clic sur un projet mène à sa page ; « ← all projects » ramène exactement
+     là où l'on était (position dans /projects/, ou écran de l'accueil) ---------- */
+
+  var readSession = function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+  var writeSession = function (k, v) { try { if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} };
+  var returnState = null;
+  try { returnState = JSON.parse(readSession("db-return") || "null"); } catch (e) {}
+  // État à restaurer sur cette page-ci (posé par le lien de retour d'une page projet)
+  var restoreHere = readSession("db-restore") === "1" && returnState && returnState.path === location.pathname ? returnState : null;
+  writeSession("db-restore", null);
+  window.addEventListener("pageshow", function (e) { if (e.persisted) writeSession("db-restore", null); });
+  var goToProject = function (url, state) {
+    state.path = location.pathname;
+    writeSession("db-return", JSON.stringify(state));
+    writeSession("db-autoplay", "1"); // le film démarre à l'arrivée
+    location.href = url;
+  };
+  var slideIndexOf = function (el) { return Array.prototype.indexOf.call(document.querySelectorAll(".slide"), el); };
+  if (restoreHere && typeof restoreHere.y === "number") {
+    requestAnimationFrame(function () { window.scrollTo(0, restoreHere.y); });
+  }
+
   /* ---------- Aperçus vidéo : lecture seulement quand ils sont à l'écran ----------
      Ils jouent même avec « Réduire les animations » : ce sont des films, le contenu du site. */
 
@@ -497,7 +519,8 @@
       tile.addEventListener("click", function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey) return; // ouvrir dans un onglet reste possible
         e.preventDefault();
-        open(tile);
+        if (tile.dataset.page) goToProject(new URL(tile.dataset.page, location.href).href, { y: window.scrollY, slide: slideIndexOf(tile) });
+        else open(tile);
       });
       var v = tile.querySelector("video[data-preview]");
       tile.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hearIn(v); });
@@ -733,8 +756,13 @@
     } else if (intro) {
       intro.remove();
     }
-    titleIn(slides[0], introDelay + 450);
-    activate(slides[0]);
+    // Retour depuis une page projet : on reprend sur l'écran qu'on avait quitté
+    if (restoreHere && restoreHere.slide > 0 && restoreHere.slide < slides.length) {
+      curSlide = restoreHere.slide;
+      nowEl.textContent = pad2(curSlide + 1);
+    }
+    titleIn(slides[curSlide], introDelay + 450);
+    activate(slides[curSlide]);
     markCurrent();
   }
 
@@ -754,7 +782,10 @@
       b.querySelector(".ix-num").textContent = String(i + 1).padStart(2, "0");
       b.querySelector(".ix-title").textContent = tile.getAttribute("aria-label");
       b.querySelector(".ix-role").textContent = tile.dataset.role || "";
-      b.addEventListener("click", function () { openFilm(tile); });
+      b.addEventListener("click", function () {
+        if (tile.dataset.page) goToProject(new URL(tile.dataset.page, location.href).href, { y: window.scrollY });
+        else openFilm(tile);
+      });
       li.appendChild(b);
       indexList.appendChild(li);
       if (!finePointer) return;
@@ -824,6 +855,31 @@
       b.addEventListener("click", function () { setView(b.dataset.view); });
     });
     if (store.get("db-view") === "index") setView("index");
+  }
+
+  /* ---------- Page d'un projet : le film démarre si l'on vient de cliquer sur le projet
+     (avec le son quand le navigateur l'autorise, sinon on attend le bouton lecture) ---------- */
+
+  var projectVideo = document.querySelector(".project-player video");
+  if (projectVideo && readSession("db-autoplay") === "1") play(projectVideo);
+  writeSession("db-autoplay", null);
+
+  var backLink = document.querySelector(".project-back a");
+  if (backLink && returnState && returnState.path) {
+    // le libellé dit où l'on revient : l'accueil, la page games ou la liste des projets
+    if (returnState.path === "/" || /index\.html$/.test(returnState.path)) backLink.textContent = "← back";
+    else if (/\/games\/$/.test(returnState.path)) backLink.textContent = "← games";
+    backLink.href = returnState.path;
+    backLink.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      writeSession("db-restore", "1");
+      var from = "";
+      try { from = new URL(document.referrer).pathname; } catch (err) {}
+      // venu tout droit de cette page : le retour du navigateur la retrouve telle quelle
+      if (from === returnState.path && history.length > 1) history.back();
+      else location.href = returnState.path;
+    });
   }
 
   /* ---------- Page d'un projet : le lecteur prend la forme exacte du film ---------- */

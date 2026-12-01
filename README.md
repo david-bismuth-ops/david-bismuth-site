@@ -114,3 +114,7 @@ Pour un nouveau projet, ajouter une entrée dans le JSON, puis sa tuile dans `pr
 - **Anti-spam** : l'adresse mail n'est jamais écrite dans le HTML. Les liens portent `data-mail="david-bismuth|outlook.fr"` et `site.js` assemble le `mailto:`. Sans JavaScript, le lien mène à la page About.
 - **Partage** : `og:image` + `twitter:card` sur toutes les pages ; `favicon.ico` à la racine.
 - **Page 404** : `404.html`, servie par GitHub Pages pour toute adresse inexistante (liens absolus obligatoires).
+
+## Clic sur un projet
+
+Un clic sur un projet (accueil, grille, vue index, page games) ouvre directement sa page, et le film y démarre (avec le son quand le navigateur l'autorise). Le lien « ← all projects » (« ← back » depuis l'accueil, « ← games » depuis games) ramène exactement à l'endroit quitté : même position dans /projects/, même écran sur l'accueil. L'état est gardé dans `sessionStorage` (`db-return`). Seul le showreel, qui n'a pas de page, s'ouvre encore dans le lecteur plein écran.
