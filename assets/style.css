@@ -478,6 +478,11 @@ main.work { position: relative; padding: calc(120 * var(--u)) 0 calc(150 * var(-
   column-gap: calc(22 * var(--u));
 }
 .grid-wide .tile-media { aspect-ratio: 874 / 490; }
+/* Nombre impair de vignettes : la dernière, seule sur sa ligne, se centre (ordinateur seulement) */
+@media (min-width: 768px) {
+  .grid > .tile:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - 48 * var(--u)) / 2); }
+  .grid-wide > .tile:last-child:nth-child(odd) { width: calc((100% - 22 * var(--u)) / 2); }
+}
 
 /* Bascule grille / index */
 .view-switch {

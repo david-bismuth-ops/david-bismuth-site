@@ -16,7 +16,7 @@ e = lambda s: html.escape(s or "", quote=True)
 
 def credits_rows(p):
     rows = [("Role", p["role"])]
-    for key, label in (("year", "Year"), ("agency", "Agency"), ("director", "Director"), ("studio", "Studio")):
+    for key, label in (("client", "Client"), ("year", "Year"), ("agency", "Agency"), ("director", "Director"), ("studio", "Studio")):
         if p.get(key):
             rows.append((label, p[key]))
     return "\n".join(f"          <dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in rows)
