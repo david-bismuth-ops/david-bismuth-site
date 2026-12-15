@@ -44,12 +44,25 @@ def page_html(p, prev, nxt):
     if p.get("extra_link"):
         extra = f'\n      <p class="project-extra"><a class="ul" href="{e(p["extra_link"][0])}">{e(p["extra_link"][1])}</a></p>'
     portrait = " is-portrait" if p.get("portrait") else ""
+    # Page non répertoriée (film pas encore sorti) : ni Google, ni données structurées, ni flèches
+    # vers les autres projets ; elle n'est liée nulle part et absente du sitemap
+    unlisted = p.get("unlisted")
+    robots = '\n  <meta name="robots" content="noindex, nofollow">' if unlisted else ""
+    ld = "" if unlisted else f"""
+  <script type="application/ld+json">
+{json.dumps(video_ld, ensure_ascii=False, indent=2)}
+  </script>"""
+    pager = "" if unlisted else f"""
+    <nav class="project-pager" aria-label="Other projects">
+      <a class="ul" href="../{e(prev['page'])}/">← {e(prev['title'])}</a>
+      <a class="ul" href="../{e(nxt['page'])}/">{e(nxt['title'])} →</a>
+    </nav>"""
     return f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{e(title)}</title>
+  <title>{e(title)}</title>{robots}
   <meta name="description" content="{e(p['description_en'])}">
   <link rel="canonical" href="{url}">
   <meta property="og:type" content="video.other">
@@ -64,10 +77,7 @@ def page_html(p, prev, nxt):
   <link rel="icon" type="image/png" href="../../favicon.png">
   <link rel="apple-touch-icon" href="../../favicon.png">
   <link rel="preload" href="../../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/style.css">
-  <script type="application/ld+json">
-{json.dumps(video_ld, ensure_ascii=False, indent=2)}
-  </script>
+  <link rel="stylesheet" href="../../assets/style.css">{ld}
 </head>
 <body class="page-project">
   <!-- Page générée par tools/build_project_pages.py depuis data/projects.json : modifier le JSON, pas ce fichier -->
@@ -98,11 +108,7 @@ def page_html(p, prev, nxt):
       <p>{e(p['description_en'])}</p>
       <p lang="fr">{e(p.get('description_fr', ''))}</p>{extra}
       <p class="project-cta"><a class="ul" href="/about/" data-mail="david-bismuth|outlook.fr">Have a project in mind? Get in touch →</a></p>
-    </div>
-    <nav class="project-pager" aria-label="Other projects">
-      <a class="ul" href="../{e(prev['page'])}/">← {e(prev['title'])}</a>
-      <a class="ul" href="../{e(nxt['page'])}/">{e(nxt['title'])} →</a>
-    </nav>
+    </div>{pager}
   </main>
 
   <nav class="site-contact" aria-label="Contact">
@@ -119,13 +125,20 @@ def page_html(p, prev, nxt):
 
 
 def main():
-    data = json.load(open(os.path.join(ROOT, "data", "projects.json"), encoding="utf-8"))["projects"]
+    everything = json.load(open(os.path.join(ROOT, "data", "projects.json"), encoding="utf-8"))["projects"]
+    # les pages non répertoriées sont écrites, mais restent hors des flèches et du sitemap
+    data = [p for p in everything if not p.get("unlisted")]
     n = len(data)
-    for i, p in enumerate(data):
+    for p in everything:
         out = os.path.join(ROOT, "projects", p["page"])
         os.makedirs(out, exist_ok=True)
+        if p.get("unlisted"):
+            html_page = page_html(p, None, None)
+        else:
+            i = data.index(p)
+            html_page = page_html(p, data[(i - 1) % n], data[(i + 1) % n])
         with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
-            f.write(page_html(p, data[(i - 1) % n], data[(i + 1) % n]))
+            f.write(html_page)
     # sitemap : bloc entre les marqueurs, réécrit à chaque fois
     sm_path = os.path.join(ROOT, "sitemap.xml")
     sm = open(sm_path, encoding="utf-8").read()
@@ -136,7 +149,7 @@ def main():
     else:
         sm = sm.replace("</urlset>", block + "</urlset>")
     open(sm_path, "w", encoding="utf-8").write(sm)
-    print(f"{n} pages projet écrites, sitemap à jour")
+    print(f"{len(everything)} pages projet écrites ({len(everything) - n} non répertoriée(s)), sitemap à jour")
 
 
 if __name__ == "__main__":

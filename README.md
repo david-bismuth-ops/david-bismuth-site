@@ -118,3 +118,7 @@ Pour un nouveau projet, ajouter une entrée dans le JSON, puis sa tuile dans `pr
 ## Clic sur un projet
 
 Un clic sur un projet (accueil, grille, vue index, page games) ouvre directement sa page, et le film y démarre (avec le son quand le navigateur l'autorise). Le lien « ← all projects » (« ← back » depuis l'accueil, « ← games » depuis games) ramène exactement à l'endroit quitté : même position dans /projects/, même écran sur l'accueil. L'état est gardé dans `sessionStorage` (`db-return`). Seul le showreel, qui n'a pas de page, s'ouvre encore dans le lecteur plein écran.
+
+## Page non répertoriée (film pas encore sorti)
+
+Dans `data/projects.json`, `"unlisted": true` donne une page à adresse secrète : `noindex`, pas de données structurées, pas de flèches vers les autres projets, absente du sitemap, de l'accueil et de la grille. Choisir un nom de page et de média impossible à deviner (ex. `adn-9e64b84355`). Attention : le dépôt GitHub est public, donc le fichier reste visible pour qui fouille le dépôt. Le jour de la sortie, retirer `unlisted`, renommer si besoin, puis ajouter l'écran d'accueil et la vignette.
