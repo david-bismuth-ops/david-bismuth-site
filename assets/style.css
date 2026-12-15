@@ -67,7 +67,7 @@ body:not(.page-home) { background: transparent; }
   z-index: 39;
   pointer-events: none;
   right: calc(137 * var(--u));
-  bottom: calc(16 * var(--u));
+  bottom: calc(6 * var(--u));
   width: calc(520 * var(--u));
   height: calc(52 * var(--u));
 }
@@ -155,7 +155,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .site-contact {
   position: fixed;
   left: calc(82 * var(--u));
-  bottom: calc(24 * var(--u));
+  bottom: calc(14 * var(--u));
   z-index: 40;
   display: flex;
   gap: calc(21 * var(--u));
@@ -328,7 +328,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .st-big { font-size: calc(124 * var(--u)); line-height: 1.02; font-weight: 500; letter-spacing: -0.03em; padding-bottom: 0.06em; }
 .st-sub { margin-top: calc(10 * var(--u)) !important; font-size: max(16px, calc(31 * var(--u))); line-height: 1.2; letter-spacing: -0.017em; opacity: 0.85; }
 
-/* Navigation de l'accueil : « all projects », compteur, et la liste de tous les écrans */
+/* Navigation de l'accueil : « all projects » et la liste de tous les écrans, centrés en hauteur */
 .home-nav {
   position: fixed;
   left: calc(82 * var(--u));
@@ -343,14 +343,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   font-weight: 700;
   letter-spacing: -0.017em;
 }
-.slider-count {
-  margin: calc(8 * var(--u)) 0 0;
-  font-size: max(14px, calc(22 * var(--u)));
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
-  opacity: 0.8;
-}
-.home-list { list-style: none; margin: calc(26 * var(--u)) 0 0; padding: 0; }
+.home-list { list-style: none; margin: calc(32 * var(--u)) 0 0; padding: 0; }
 .home-list button {
   display: block;
   padding: calc(3 * var(--u)) 0;
@@ -386,7 +379,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .slider-arrow svg { width: 100%; height: 100%; fill: none; stroke: var(--paper); stroke-width: 1.5; }
 .slider-prev { top: calc(36 * var(--u)); }
-.slider-next { bottom: calc(36 * var(--u)); }
+.slider-next { bottom: calc(26 * var(--u)); }
 .slider-arrow:hover { opacity: 1; }
 .slider-prev:hover { transform: translateY(-3px); }
 .slider-next:hover { transform: translateY(3px); }
@@ -876,7 +869,6 @@ main.work { position: relative; padding: calc(120 * var(--u)) 0 calc(150 * var(-
   .st-sub { margin-top: 4px !important; font-size: 14px; }
   .home-nav { left: auto; right: 16px; top: 74px; transform: none; text-align: right; }
   .home-all { font-size: 16px; line-height: 20px; }
-  .slider-count { margin-top: 4px; font-size: 13px; }
   .home-list { display: none; }
   .slider-arrow { display: none; }
   /* Intro : tailles du téléphone (sinon le nom fait 150 px et déborde de l'écran) */

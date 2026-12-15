@@ -479,10 +479,11 @@
         </div>
       </section>
     </div>
-    <!-- Accès direct : la grille de tous les projets, et la liste des écrans (remplie par le script) -->
+    <!-- Accès direct : la grille de tous les projets, et la liste des écrans (remplie par le script).
+         Le compteur « 01 / 22 » n'est plus affiché : il reste pour les lecteurs d'écran -->
     <nav class="home-nav" aria-label="Projects">
       <a class="home-all ul" href="projects/">all projects →</a>
-      <p class="slider-count" aria-live="polite"><span class="sc-now">01</span> / <span class="sc-total">20</span></p>
+      <p class="visually-hidden" aria-live="polite"><span class="sc-now">01</span> / <span class="sc-total">20</span></p>
       <ol class="home-list"></ol>
     </nav>
     <div class="slider-progress" aria-hidden="true"><i></i></div>
